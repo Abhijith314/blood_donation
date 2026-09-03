@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useAuth } from '../../hooks/useAuth';
 
 const RegistrationPage = () => {
   const [formData, setFormData] = useState({
@@ -27,6 +28,7 @@ const RegistrationPage = () => {
       return;
     }
     // Handle registration logic here
+    useAuth().register(formData)
     console.log('Registration submitted:', formData);
   };
 
