@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodBridge - Blood Donation Platform Development Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #DC2626;
+            --primary-hover: #B91C1C;
+            --secondary: #1E40AF;
+            --success: #059669;
+            --warning: #D97706;
+            --danger: #EF4444;
+            --background: #F9FAFB;
+            --surface: #FFFFFF;
+            --text-primary: #111827;
+            --text-secondary: #6B7280;
+            --border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--background);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 50%, #7F1D1D 100%);
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 9999px;
+            color: white;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .phase-line {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .phase-line::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .phase-dot {
+            position: absolute;
+            left: 0.5rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        code {
+            background: #F3F4F6;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.875em;
+            color: #DC2626;
+        }
+
+        pre {
+            background: #1F2937;
+            color: #F9FAFB;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #F9FAFB;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        tr:hover {
+            background: #F9FAFB;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.875rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="gradient-bg sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-droplet text-white text-2xl"></i>
+                    <span class="text-white font-bold text-xl">BloodBridge</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#techstack" class="nav-link">Tech Stack</a>
+                    <a href="#database" class="nav-link">Database</a>
+                    <a href="#architecture" class="nav-link">Architecture</a>
+                    <a href="#roadmap" class="nav-link">Roadmap</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-white/90 text-sm font-medium">Complete Development Plan v1.0</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 leading-tight">
+                    🩸 Blood Donation Platform<br/>
+                    <span class="text-red-200">Development Blueprint</span>
+                </h1>
+                
+                <p class="text-xl text-red-100 max-w-3xl mx-auto mb-10 leading-relaxed">
+                    A comprehensive, production-ready plan for building a modern blood donation platform 
+                    with real-time dashboards, health analytics, smart donor matching, and emergency management.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <span class="badge"><i class="fas fa-chart-line mr-2"></i>Real-time Dashboard</span>
+                    <span class="badge"><i class="fas fa-heart-pulse mr-2"></i>Health Tracking</span>
+                    <span class="badge"><i class="fas fa-bell mr-2"></i>Emergency Alerts</span>
+                    <span class="badge"><i class="fas fa-shield-halved mr-2"></i>BaaS Powered</span>
+                </div>
+
+                <a href="#features" class="btn-primary bg-white text-red-600 hover:bg-gray-100">
+                    <i class="fas fa-arrow-down"></i>
+                    Explore Full Plan
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">Core Features</h2>
+                <p class="section-subtitle">Six powerful modules designed to save lives efficiently</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="card p-8">
+                    <div class="feature-icon bg-gradient-to-br from-blue-500 to-blue-700 mb-6">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">User Authentication</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Phone + DOB based login</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Complete profile registration</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Blood group & district selection</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Donation history tracking</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card p-8">
+                    <div class="feature-icon bg-gradient-to-br from-purple-500 to-purple-700 mb-6">
+                        <i class="fas fa-gauge-high"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Donor Dashboard</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Personal statistics overview</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Donation count by type</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Last donation date tracking</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Eligibility status indicator</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card p-8">
+                    <div class="feature-icon bg-gradient-to-br from-green-500 to-green-700 mb-6">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Health Analytics</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Weight trend visualization</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Blood pressure monitoring</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Health parameter graphs</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Donation impact metrics</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="card p-8">
+                    <div class="feature-icon bg-gradient-to-br from-red-500 to-red-700 mb-6">
+                        <i class="fas fa-hand-holding-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Donation Management</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Add new donations easily</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Record hospital details</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Track donation types (Blood/SDP/WBC)</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Capture health vitals at donation</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="card p-8">
+                    <div class="feature-icon bg-gradient-to-br from-orange-500 to-orange-700 mb-6">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Requirement Posting</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Patient case details</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Hospital information</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Blood group & unit requirements</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Contact bystander info</li>
+                    </ul>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="card p-8">
+                    <div class="feature-icon bg-gradient-to-br from-indigo-500 to-indigo-700 mb-6">
+                        <i class="fas fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Admin Panel</h3>
+                    <ul class="text-gray-600 space-y-2 text-sm">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Filter donors by blood group</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>District-wise user search</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Active case management</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Smart donor matching system</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="techstack" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">Recommended Tech Stack</h2>
+                <p class="section-subtitle">Modern, scalable technologies optimized for rapid development</p>
+            </div>
+
+            <!-- Primary Recommendation -->
+            <div class="card p-8 mb-12 border-l-4 border-red-600">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-star text-red-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-2">⭐ Primary Recommendation: Supabase + React</h3>
+                        <p class="text-gray-600">
+                            Supabase provides PostgreSQL as a service with real-time subscriptions, authentication, 
+                            and storage - perfect for your SQL + BaaS requirements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="font-semibold text-lg mb-2">Frontend</div>
+                        <div class="space-y-2">
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fab fa-react text-blue-500"></i> React 18+
+                            </div>
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-wind text-cyan-500"></i> Vite
+                            </div>
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fab fa-css3-alt text-blue-600"></i> Tailwind CSS
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="font-semibold text-lg mb-2">BaaS / Backend</div>
+                        <div class="space-y-2">
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-database text-emerald-500"></i> Supabase (PostgreSQL)
+                            </div>
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-shield-halved text-green-500"></i> Auth (Phone+DOB)
+                            </div>
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-bolt text-yellow-500"></i> Realtime Subscriptions
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="font-semibold text-lg mb-2">State & Data</div>
+                        <div class="space-y-2">
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-server text-purple-500"></i> TanStack Query
+                            </div>
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-box text-orange-500"></i> Zustand (Global State)
+                            </div>
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-route text-blue-400"></i> React Router v6
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="font-semibold text-lg mb-2">UI & Charts</div>
+                        <div class="space-y-2">
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-palette text-pink-500"></i> shadcn/ui / MUI
+                            </div>
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-chart-area text-indigo-500"></i> Recharts
+                            </div>
+                            <div class="tech-badge w-full justify-start">
+                                <i class="fas fa-bell text-red-500"></i> React Hot Toast
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BaaS Comparison Table -->
+            <h3 class="text-2xl font-bold mb-6">🔍 BaaS Options Comparison (SQL Support)</h3>
+            <div class="table-container bg-white">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Supabase ⭐ Recommended</th>
+                            <th>Firebase (Firestore)</th>
+                            <th>Appwrite</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-medium">Database Type</td>
+                            <td><span class="text-green-600 font-semibold">PostgreSQL (SQL)</span></td>
+                            <td>NoSQL (Firestore)</td>
+                            <td><span class="text-green-600 font-semibold">PostgreSQL (SQL)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Real-time</td>
+                            <td><i class="fas fa-check-circle text-green-500"></i> Excellent</td>
+                            <td><i class="fas fa-check-circle text-green-500"></i> Excellent</td>
+                            <td><i class="fas fa-check-circle text-green-500"></i> Good</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Auth Methods</td>
+                            <td>Phone, Email, OAuth, Magic Link</td>
+                            <td>Phone, Email, OAuth</td>
+                            <td>Phone, Email, OAuth</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Free Tier</td>
+                            <td>500MB DB, 50K MAU</td>
+                            <td>1GB Storage, 50K reads/day</td>
+                            <td>1GB DB, 25K users</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">SQL Queries</td>
+                            <td><i class="fas fa-check-circle text-green-500"></i> Native SQL</td>
+                            <td><i class="fas fa-times-circle text-red-500"></i> NoSQL only</td>
+                            <td><i class="fas fa-check-circle text-green-500"></i> Native SQL</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Row Level Security</td>
+                            <td><i class="fas fa-check-circle text-green-500"></i> Built-in</td>
+                            <td><i class="fas fa-check-circle text-green-500"></i> Rules-based</td>
+                            <td><i class="fas fa-check-circle text-green-500"></i> Permissions</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Ease of Deployment</td>
+                            <td><i class="fas fa-star text-yellow-500"></i> One-click deploy</td>
+                            <td><i class="fas fa-star text-yellow-500"></i> Very Easy</td>
+                            <td><i class="fas fa-star text-yellow-500"></i> Self-host or Cloud</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Best For Your Use Case</td>
+                            <td><span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm font-semibold">✅ PERFECT MATCH</span></td>
+                            <td><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm font-semibold">⚠️ No SQL</span></td>
+                            <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm font-semibold">✅ Good Alternative</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Why Supabase -->
+            <div class="mt-8 card p-6 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200">
+                <h4 class="font-bold text-lg mb-3 text-emerald-800"><i class="fas fa-lightbulb mr-2"></i>Why Supabase is Perfect for This Project:</h4>
+                <ul class="space-y-2 text-emerald-900">
+                    <li><strong>✓ True SQL Database:</strong> Run complex queries, joins, aggregations on donations, users, requirements</li>
+                    <li><strong>✓ Phone Authentication:</strong> Built-in phone OTP support (exactly what you need!)</li>
+                    <li><strong>✓ Real-time Updates:</strong> Donors see new requirements instantly without refresh</li>
+                    <li><strong>✓ Row Level Security:</strong> Users can only see/edit their own data automatically</li>
+                    <li><strong>✓ Auto-generated APIs:</strong> REST & GraphQL APIs created automatically from your schema</li>
+                    <li><strong>✓ Free to Start:</strong> Generous free tier perfect for MVP and early adoption</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Schema Section -->
+    <section id="database" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">Database Schema Design</h2>
+                <p class="section-subtitle">Normalized PostgreSQL schema optimized for blood donation workflows</p>
+            </div>
+
+            <!-- Entity Relationship Overview -->
+            <div class="card p-8 mb-8 overflow-x-auto">
+                <h3 class="text-xl font-bold mb-6"><i class="fas fa-sitemap mr-2 text-red-600"></i>Entity Relationship Diagram</h3>
+                
+                <div class="min-w-[800px]">
+                    <pre style="background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%); border-radius: 1rem; padding: 2rem;">
+<span class="text-blue-400 font-bold">┌─────────────────┐</span>       <span class="text-blue-400 font-bold">┌──────────────────┐</span>       <span class="text-blue-400 font-bold">┌─────────────────┐</span>
+<span class="text-blue-400 font-bold">│</span>     <span class="text-yellow-300 font-bold">USERS</span>      <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    <span class="text-yellow-300 font-bold">DONATIONS</span>   <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>  <span class="text-yellow-300 font-bold">REQUIREMENTS</span> <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">├─────────────────┤</span>       <span class="text-blue-400 font-bold">├──────────────────┤</span>       <span class="text-blue-400 font-bold">├─────────────────┤</span>
+<span class="text-blue-400 font-bold">│</span> PK id         <span class="text-blue-400 font-bold">│</span><span class="text-green-400">───┐</span>   <span class="text-blue-400 font-bold">│</span> PK id           <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span> PK id           <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    phone       <span class="text-blue-400 font-bold">│</span>   <span class="text-green-400">│</span>   <span class="text-blue-400 font-bold">│</span> FK user_id ──────<span class="text-green-400">┘</span>   <span class="text-blue-400 font-bold">│</span>    patient_name <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    name        <span class="text-blue-400 font-bold">│</span>   <span class="text-green-400">│</span>   <span class="text-blue-400 font-bold">│</span>    date         <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    case_details  <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    dob         <span class="text-blue-400 font-bold">│</span>   <span class="text-green-400">1:N</span>  <span class="text-blue-400 font-bold">│</span> FK hospital_id  <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span> FK hospital_id  <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    blood_group  <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    type         <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    blood_group  <span class="text-blue-400 font-bold"> │</span>
+<span class="text-blue-400 font-bold">│</span>    district_id  <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    bp_systolic  <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    type         <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    address     <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    bp_diastolic <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    units_needed <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    role        <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    weight       <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    status       <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    created_at  <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    notes        <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    contact_no   <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">└─────────────────┘</span>       <span class="text-blue-400 font-bold">│</span>    created_at   <span class="text-blue-400 font-bold">│</span>       <span class="text-blue-400 font-bold">│</span>    created_at   <span class="text-blue-400 font-bold">│</span>
+                               <span class="text-blue-400 font-bold">└──────────────────┘</span>       <span class="text-blue-400 font-bold">└─────────────────┘</span>
+                                        <span class="text-green-400">│</span>
+                                        <span class="text-green-400">N:1</span>
+                                        <span class="text-green-400">│</span>
+                               <span class="text-blue-400 font-bold">┌──────────────────┐</span>
+                               <span class="text-blue-400 font-bold">│</span>    <span class="text-yellow-300 font-bold">HOSPITALS</span>    <span class="text-blue-400 font-bold">│</span>
+                               <span class="text-blue-400 font-bold">├──────────────────┤</span>
+                               <span class="text-blue-400 font-bold">│</span> PK id           <span class="text-blue-400 font-bold">│</span>
+                               <span class="text-blue-400 font-bold">│</span>    name         <span class="text-blue-400 font-bold">│</span>
+                               <span class="text-blue-400 font-bold">│</span>    hospital_id  <span class="text-blue-400 font-bold">│</span>
+                               <span class="text-blue-400 font-bold">│</span>    district_id  <span class="text-blue-400 font-bold">│</span>
+                               <span class="text-blue-400 font-bold">│</span>    address      <span class="text-blue-400 font-bold">│</span>
+                               <span class="text-blue-400 font-bold">└──────────────────┘</span>
+
+<span class="text-blue-400 font-bold">┌─────────────────┐</span>
+<span class="text-blue-400 font-bold">│</span>   <span class="text-yellow-300 font-bold">DISTRICTS</span>    <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">├─────────────────┤</span>
+<span class="text-blue-400 font-bold">│</span> PK id         <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    name       <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">│</span>    state      <span class="text-blue-400 font-bold">│</span>
+<span class="text-blue-400 font-bold">└─────────────────┘</span>
+                    </pre>
+                </div>
+            </div>
+
+            <!-- Detailed Schema Tables -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Users Table -->
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fas fa-user text-blue-600"></i> users table
+                    </h4>
+                    <div class="table-container">
+                        <table class="text-sm">
+                            <thead>
+                                <tr>
+                                    <th>Column</th>
+                                    <th>Type</th>
+                                    <th>Constraints</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>id</code></td>
+                                    <td>UUID</td>
+                                    <td>PRIMARY KEY, DEFAULT gen_random_uuid()</td>
+                                </tr>
+                                <tr>
+                                    <td><code>phone</code></td>
+                                    <td>VARCHAR(20)</td>
+                                    <td>UNIQUE, NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>name</code></td>
+                                    <td>VARCHAR(100)</td>
+                                    <td>NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>date_of_birth</code></td>
+                                    <td>DATE</td>
+                                    <td>NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>blood_group</code></td>
+                                    <td>VARCHAR(5)</td>
+                                    <td>NOT NULL, CHECK IN (A+,A-,B+,B-,AB+,AB-,O+,O-)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>total_blood_donations</code></td>
+                                    <td>INTEGER</td>
+                                    <td>DEFAULT 0</td>
+                                </tr>
+                                <tr>
+                                    <td><code>total_sdp_donations</code></td>
+                                    <td>INTEGER</td>
+                                    <td>DEFAULT 0</td>
+                                </tr>
+                                <tr>
+                                    <td><code>total_wbc_donations</code></td>
+                                    <td>INTEGER</td>
+                                    <td>DEFAULT 0</td>
+                                </tr>
+                                <tr>
+                                    <td><code>last_donated_on</code></td>
+                                    <td>TIMESTAMP</td>
+                                    <td>NULLABLE</td>
+                                </tr>
+                                <tr>
+                                    <td><code>address</code></td>
+                                    <td>TEXT</td>
+                                    <td>NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>district_id</code></td>
+                                    <td>UUID</td>
+                                    <td>FOREIGN KEY → districts(id)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>role</code></td>
+                                    <td>VARCHAR(20)</td>
+                                    <td>DEFAULT 'user', CHECK IN ('user','admin')</td>
+                                </tr>
+                                <tr>
+                                    <td><code>created_at</code></td>
+                                    <td>TIMESTAMP</td>
+                                    <td>DEFAULT NOW()</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Donations Table -->
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fas fa-hand-holding-heart text-red-600"></i> donations table
+                    </h4>
+                    <div class="table-container">
+                        <table class="text-sm">
+                            <thead>
+                                <tr>
+                                    <th>Column</th>
+                                    <th>Type</th>
+                                    <th>Constraints</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>id</code></td>
+                                    <td>UUID</td>
+                                    <td>PRIMARY KEY</td>
+                                </tr>
+                                <tr>
+                                    <td><code>user_id</code></td>
+                                    <td>UUID</td>
+                                    <td>FOREIGN KEY → users(id), NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>donation_date</code></td>
+                                    <td>DATE</td>
+                                    <td>NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>hospital_id</code></td>
+                                    <td>UUID</td>
+                                    <td>FOREIGN KEY → hospitals(id)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>donation_type</code></td>
+                                    <td>VARCHAR(10)</td>
+                                    <td>NOT NULL, CHECK IN ('blood','sdp','wbc')</td>
+                                </tr>
+                                <tr>
+                                    <td><code>blood_pressure_sys</code></td>
+                                    <td>INTEGER</td>
+                                    <td>Systolic BP (mmHg)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>blood_pressure_dia</code></td>
+                                    <td>INTEGER</td>
+                                    <td>Diastolic BP (mmHg)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>weight</code></td>
+                                    <td>DECIMAL(5,2)</td>
+                                    <td>Weight in kg</td>
+                                </tr>
+                                <tr>
+                                    <td><code>hemoglobin</code></td>
+                                    <td>DECIMAL(4,1)</td>
+                                    <td>Hb level (g/dL) - optional</td>
+                                </tr>
+                                <tr>
+                                    <td><code>pulse_rate</code></td>
+                                    <td>INTEGER</td>
+                                    <td>Pulse (bpm) - optional</td>
+                                </tr>
+                                <tr>
+                                    <td><code>notes</code></td>
+                                    <td>TEXT</td>
+                                    <td>Additional notes</td>
+                                </tr>
+                                <tr>
+                                    <td><code>created_at</code></td>
+                                    <td>TIMESTAMP</td>
+                                    <td>DEFAULT NOW()</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Requirements Table -->
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fas fa-clipboard-list text-orange-600"></i> requirements table
+                    </h4>
+                    <div class="table-container">
+                        <table class="text-sm">
+                            <thead>
+                                <tr>
+                                    <th>Column</th>
+                                    <th>Type</th>
+                                    <th>Constraints</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>id</code></td>
+                                    <td>UUID</td>
+                                    <td>PRIMARY KEY</td>
+                                </tr>
+                                <tr>
+                                    <td><code>patient_name</code></td>
+                                    <td>VARCHAR(100)</td>
+                                    <td>NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>case_details</code></td>
+                                    <td>TEXT</td>
+                                    <td>Medical condition/case info</td>
+                                </tr>
+                                <tr>
+                                    <td><code>patient_age</code></td>
+                                    <td>INTEGER</td>
+                                    <td>Optional</td>
+                                </tr>
+                                <tr>
+                                    <td><code>hospital_id</code></td>
+                                    <td>UUID</td>
+                                    <td>FOREIGN KEY → hospitals(id)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>blood_group</code></td>
+                                    <td>VARCHAR(5)</td>
+                                    <td>NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>required_type</code></td>
+                                    <td>VARCHAR(10)</td>
+                                    <td>'blood'/'sdp'/'wbc'</td>
+                                </tr>
+                                <tr>
+                                    <td><code>units_needed</code></td>
+                                    <td>INTEGER</td>
+                                    <td>NOT NULL, > 0</td>
+                                </tr>
+                                <tr>
+                                    <td><code>bystander_name</code></td>
+                                    <td>VARCHAR(100)</td>
+                                    <td>Contact person name</td>
+                                </tr>
+                                <tr>
+                                    <td><code>contact_number</code></td>
+                                    <td>VARCHAR(20)</td>
+                                    <td>NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>status</code></td>
+                                    <td>VARCHAR(20)</td>
+                                    <td>DEFAULT 'active', ('active','fulfilled','cancelled')</td>
+                                </tr>
+                                <tr>
+                                    <td><code>created_by</code></td>
+                                    <td>UUID</td>
+                                    <td>FOREIGN KEY → users(id)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>created_at</code></td>
+                                    <td>TIMESTAMP</td>
+                                    <td>DEFAULT NOW()</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Hospitals Table -->
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fas fa-hospital text-green-600"></i> hospitals table
+                    </h4>
+                    <div class="table-container">
+                        <table class="text-sm">
+                            <thead>
+                                <tr>
+                                    <th>Column</th>
+                                    <th>Type</th>
+                                    <th>Constraints</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>id</code></td>
+                                    <td>UUID</td>
+                                    <td>PRIMARY KEY</td>
+                                </tr>
+                                <tr>
+                                    <td><code>name</code></td>
+                                    <td>VARCHAR(200)</td>
+                                    <td>NOT NULL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>hospital_id_code</code></td>
+                                    <td>VARCHAR(50)</td>
+                                    <td>Official hospital ID</td>
+                                </tr>
+                                <tr>
+                                    <td><code>address</code></td>
+                                    <td>TEXT</td>
+                                    <td>Full address</td>
+                                </tr>
+                                <tr>
+                                    <td><code>district_id</code></td>
+                                    <td>UUID</td>
+                                    <td>FOREIGN KEY → districts(id)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>phone</code></td>
+                                    <td>VARCHAR(20)</td>
+                                    <td>Contact number</td>
+                                </tr>
+                                <tr>
+                                    <td><code>email</code></td>
+                                    <td>VARCHAR(100)</td>
+                                    <td>Email address</td>
+                                </tr>
+                                <tr>
+                                    <td><code>blood_bank_available</code></td>
+                                    <td>BOOLEAN</td>
+                                    <td>DEFAULT true</td>
+                                </tr>
+                                <tr>
+                                    <td><code>created_at</code></td>
+                                    <td>TIMESTAMP</td>
+                                    <td>DEFAULT NOW()</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SQL Schema Example -->
+            <div class="mt-8 card p-6">
+                <h4 class="font-bold text-lg mb-4"><i class="fas fa-code mr-2 text-purple-600"></i>Sample SQL Schema (Supabase Migration)</h4>
+                <pre>-- Enable UUID extension
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- Districts table
+CREATE TABLE districts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(100) NOT NULL,
+    state VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Hospitals table
+CREATE TABLE hospitals (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(200) NOT NULL,
+    hospital_id_code VARCHAR(50),
+    address TEXT,
+    district_id UUID REFERENCES districts(id),
+    phone VARCHAR(20),
+    email VARCHAR(100),
+    blood_bank_available BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Users table
+CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    phone VARCHAR(20) UNIQUE NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    date_of_birth DATE NOT NULL,
+    blood_group VARCHAR(5) NOT NULL CHECK (blood_group IN ('A+','A-','B+','B-','AB+','AB-','O+','O-')),
+    total_blood_donations INTEGER DEFAULT 0,
+    total_sdp_donations INTEGER DEFAULT 0,
+    total_wbc_donations INTEGER DEFAULT 0,
+    last_donated_on TIMESTAMP,
+    address TEXT NOT NULL,
+    district_id UUID REFERENCES districts(id),
+    role VARCHAR(20) DEFAULT 'user' CHECK (role IN ('user','admin')),
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Donations table
+CREATE TABLE donations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    donation_date DATE NOT NULL,
+    hospital_id UUID REFERENCES hospitals(id),
+    donation_type VARCHAR(10) NOT NULL CHECK (donation_type IN ('blood','sdp','wbc')),
+    blood_pressure_sys INTEGER,
+    blood_pressure_dia INTEGER,
+    weight DECIMAL(5,2),
+    hemoglobin DECIMAL(4,1),
+    pulse_rate INTEGER,
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Requirements table
+CREATE TABLE requirements (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    patient_name VARCHAR(100) NOT NULL,
+    case_details TEXT,
+    patient_age INTEGER,
+    hospital_id UUID REFERENCES hospitals(id),
+    blood_group VARCHAR(5) NOT NULL,
+    required_type VARCHAR(10) NOT NULL CHECK (required_type IN ('blood','sdp','wbc')),
+    units_needed INTEGER NOT NULL CHECK (units_needed > 0),
+    bystander_name VARCHAR(100),
+    contact_number VARCHAR(20) NOT NULL,
+    status VARCHAR(20) DEFAULT 'active' CHECK (status IN ('active','fulfilled','cancelled')),
+    created_by UUID REFERENCES users(id),
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Indexes for performance
+CREATE INDEX idx_users_blood_group ON users(blood_group);
+CREATE INDEX idx_users_district ON users(district_id);
+CREATE INDEX idx_donations_user_id ON donations(user_id);
+CREATE INDEX idx_donations_date ON donations(donation_date);
+CREATE INDEX idx_requirements_blood_group ON requirements(blood_group);
+CREATE INDEX idx_requirements_status ON requirements(status);
+
+-- Row Level Security (RLS)
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE donations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE requirements ENABLE ROW LEVEL SECURITY;</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">System Architecture</h2>
+                <p class="section-subtitle">Scalable architecture with real-time capabilities</p>
+            </div>
+
+            <!-- Architecture Diagram -->
+            <div class="card p-8 mb-12">
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl p-8 text-white">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold mb-2">🏗️ High-Level Architecture</h3>
+                        <p class="text-slate-400">Real-time data flow between components</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                        <!-- Client Layer -->
+                        <div class="bg-blue-900/40 rounded-xl p-6 border border-blue-500/30">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-desktop text-4xl text-blue-400 mb-3"></i>
+                                <h4 class="font-bold text-lg">Client Layer</h4>
+                                <p class="text-sm text-slate-400">React Application</p>
+                            </div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-400 text-xs"></i>User Dashboard
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-400 text-xs"></i>Admin Panel
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-400 text-xs"></i>Health Charts
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-check text-green-400 text-xs"></i>Forms & Filters
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="hidden md:flex items-center justify-center">
+                            <div class="text-4xl text-slate-500">
+                                <i class="fas fa-arrows-left-right"></i>
+                            </div>
+                        </div>
+
+                        <!-- BaaS Layer -->
+                        <div class="bg-emerald-900/40 rounded-xl p-6 border border-emerald-500/30">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-cloud text-4xl text-emerald-400 mb-3"></i>
+                                <h4 class="font-bold text-lg">BaaS Layer</h4>
+                                <p class="text-sm text-slate-400">Supabase Services</p>
+                            </div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-database text-emerald-400 text-xs"></i>PostgreSQL DB
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-shield-alt text-emerald-400 text-xs"></i>Authentication
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-bolt text-emerald-400 text-xs"></i>Realtime Engine
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-file-alt text-emerald-400 text-xs"></i>REST API
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-lock text-emerald-400 text-xs"></i>Row Level Security
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="hidden md:flex items-center justify-center">
+                            <div class="text-4xl text-slate-500">
+                                <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+
+                        <!-- Data Layer -->
+                        <div class="bg-purple-900/40 rounded-xl p-6 border border-purple-500/30 md:col-span-1">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-server text-4xl text-purple-400 mb-3"></i>
+                                <h4 class="font-bold text-lg">Data Layer</h4>
+                                <p class="text-sm text-slate-400">Storage & CDN</p>
+                            </div>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-table text-purple-400 text-xs"></i>Relational Data
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-image text-purple-400 text-xs"></i>File Storage
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i class="fas fa-clock text-purple-400 text-xs"></i>Backups
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Data Flow Arrows -->
+                    <div class="mt-8 pt-6 border-t border-slate-700">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                            <div class="bg-slate-800/50 rounded-lg p-4">
+                                <h5 class="font-semibold text-yellow-400 mb-2">
+                                    <i class="fas fa-sign-in-alt mr-2"></i>Data Flow (Write)
+                                </h5>
+                                <p class="text-slate-300">
+                                    User Input → React Form → Supabase Client → REST API → PostgreSQL → Realtime Broadcast → All Connected Clients Update
+                                </p>
+                            </div>
+                            <div class="bg-slate-800/50 rounded-lg p-4">
+                                <h5 class="font-semibold text-cyan-400 mb-2">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Data Flow (Read)
+                                </h5>
+                                <p class="text-slate-300">
+                                    Component Mount → Supabase Query → RLS Check → PostgreSQL Query → Result → Component Re-render
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Architectural Decisions -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-6">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-plug text-blue-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Real-time Subscriptions</h4>
+                    <p class="text-gray-600 text-sm">
+                        Admin posts a requirement → Instantly visible to all matching donors via WebSocket. 
+                        Uses Supabase's built-in realtime feature.
+                    </p>
+                </div>
+
+                <div class="card p-6">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-lock text-green-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Row Level Security</h4>
+                    <p class="text-gray-600 text-sm">
+                        Users can only view/edit their own profile and donations. 
+                        Admins can manage all data. Enforced at database level.
+                    </p>
+                </div>
+
+                <div class="card p-6">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-mobile-alt text-purple-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Mobile-First Design</h4>
+                    <p class="text-gray-600 text-sm">
+                        Responsive UI works perfectly on phones. 
+                        Donors can register and view requirements on-the-go.
+                    </p>
+                </div>
+
+                <div class="card p-6">
+                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-pie text-orange-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Client-Side Analytics</h4>
+                    <p class="text-gray-600 text-sm">
+                        Health charts rendered using Recharts with data fetched from Supabase. 
+                        No heavy server-side processing needed.
+                    </p>
+                </div>
+
+                <div class="card p-6">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-phone text-red-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Phone-Based Auth</h4>
+                    <p class="text-gray-600 text-sm">
+                        OTP-based login using phone number + DOB verification. 
+                        Secure, simple, no passwords to remember.
+                    </p>
+                </div>
+
+                <div class="card p-6">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-rocket text-indigo-600 text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Instant Deployment</h4>
+                    <p class="text-gray-600 text-sm">
+                        Deploy frontend to Vercel/Netlify, backend is managed by Supabase. 
+                        Zero DevOps overhead.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Component Hierarchy Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">Component Architecture</h2>
+                <p class="section-subtitle">Modular React component structure for maintainability</p>
+            </div>
+
+            <!-- Folder Structure -->
+            <div class="card p-8 mb-8">
+                <h3 class="font-bold text-xl mb-6"><i class="fas fa-folder-tree mr-2 text-yellow-600"></i>Project Folder Structure</h3>
+                <pre class="text-sm" style="background: #1e293b; color: #e2e8f0; padding: 1.5rem; border-radius: 0.75rem; overflow-x: auto;">
+bloodbridge/
+├── public/
+├── src/
+│   ├── components/              # Reusable UI components
+│   │   ├── ui/                  # Base UI elements (Button, Input, Card, Modal)
+│   │   ├── layout/              # Layout components (Header, Sidebar, Footer)
+│   │   ├── charts/              # Chart wrappers (HealthChart, DonationTrend)
+│   │   └── forms/               # Form components (DonationForm, RequirementForm)
+│   │
+│   ├── pages/                   # Route-level pages
+│   │   ├── auth/
+│   │   │   ├── LoginPage.jsx
+│   │   │   └── RegisterPage.jsx
+│   │   ├── dashboard/
+│   │   │   ├── UserDashboard.jsx
+│   │   │   └── AdminDashboard.jsx
+│   │   ├── donations/
+│   │   │   ├── AddDonation.jsx
+│   │   │   └── DonationHistory.jsx
+│   │   ├── requirements/
+│   │   │   ├── PostRequirement.jsx
+│   │   │   └── ViewRequirements.jsx
+│   │   └── admin/
+│   │       ├── UserManagement.jsx
+│   │       └── CaseManagement.jsx
+│   │
+│   ├── hooks/                   # Custom React hooks
+│   │   ├── useAuth.js           # Authentication logic
+│   │   ├── useDonations.js      # Donation CRUD operations
+│   │   ├── useRequirements.js   # Requirements CRUD operations
+│   │   └── useRealtime.js       # WebSocket subscriptions
+│   │
+│   ├── lib/                     # Third-party configurations
+│   │   ├── supabase.js          # Supabase client initialization
+│   │   └── utils.js             # Utility functions
+│   │
+│   ├── store/                   # Global state (Zustand)
+│   │   ├── useAuthStore.js      # User auth state
+│   │   └── useUIStore.js        # UI state (modals, sidebar)
+│   │
+│   ├── contexts/                # React Context providers
+│   │   └── AuthContext.jsx
+│   │
+│   ├── App.jsx                  # Root component with routes
+│   └── main.jsx                 # Entry point
+│
+├── supabase/                    # Supabase migrations & config
+│   ├── migrations/
+│   └── seed.sql                 # Sample data
+│
+├── .env.local                   # Environment variables
+├── tailwind.config.js
+├── vite.config.js
+└── package.json
+                </pre>
+            </div>
+
+            <!-- Key Components Detail -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fas fa-puzzle-piece text-blue-600"></i> Key Components
+                    </h4>
+                    
+                    <div class="space-y-4">
+                        <div class="border-l-4 border-blue-500 pl-4">
+                            <h5 class="font-semibold">StatsCards</h5>
+                            <p class="text-sm text-gray-600">Display total donations, last donation date, eligibility status in dashboard cards</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h5 class="font-semibold">HealthGraph</h5>
+                            <p class="text-sm text-gray-600">Recharts Line/Area chart showing weight & BP trends over time</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-red-500 pl-4">
+                            <h5 class="font-semibold">DonationForm</h5>
+                            <p class="text-sm text-gray-600">Multi-step form with validation for adding new donations with health parameters</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-purple-500 pl-4">
+                            <h5 class="font-semibold">RequirementCard</h5>
+                            <p class="text-sm text-gray-600">Card component showing patient requirements with urgency indicators</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-orange-500 pl-4">
+                            <h5 class="font-semibold">AdminFilterPanel</h5>
+                            <p class="text-sm text-gray-600">Advanced filter controls for blood group, district, active cases</p>
+                        </div>
+                        
+                        <div class="border-l-4 border-indigo-500 pl-4">
+                            <h5 class="font-semibold">DonorMatchTable</h5>
+                            <p class="text-sm text-gray-600">Smart table showing matched donors for specific requirements</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-6">
+                    <h4 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <i class="fas fa-code text-purple-600"></i> Custom Hooks Examples
+                    </h4>
+                    
+                    <pre class="text-sm">// hooks/useDonations.js
+import { useState, useEffect } from 'react';
+import { supabase } from '../lib/supabase';
+
+export function useDonations(userId) {
+  const [donations, setDonations] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchDonations();
+    
+    // Realtime subscription
+    const subscription = supabase
+      .channel('donations-changes')
+      .on('postgres_changes', 
+        { event: '*', schema: 'public', table: 'donations' },
+        (payload) => {
+          if (payload.new.user_id === userId) {
+            fetchDonations(); // Refresh on changes
+          }
+        }
+      )
+      .subscribe();
+
+    return () => subscription.unsubscribe();
+  }, [userId]);
+
+  async function fetchDonations() {
+    const { data, error } = await supabase
+      .from('donations')
+      .select('*, hospitals(name)')
+      .eq('user_id', userId)
+      .order('donation_date', { ascending: false });
+    
+    setDonations(data || []);
+    setLoading(false);
+  }
+
+  async function addDonation(donationData) {
+    const { data, error } = await supabase
+      .from('donations')
+      .insert([{
+        ...donationData,
+        user_id: userId
+      }])
+      .select();
+    
+    return { data, error };
+  }
+
+  return { donations, loading, addDonation };
+}</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Endpoints Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">API Endpoints</h2>
+                <p class="section-subtitle">RESTful API design powered by Supabase auto-generated endpoints</p>
+            </div>
+
+            <!-- Endpoint Groups -->
+            <div class="space-y-8">
+                <!-- Authentication -->
+                <div class="card p-6">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-key text-blue-600"></i>
+                        </span>
+                        Authentication Endpoints
+                    </h3>
+                    <div class="table-container">
+                        <table class="text-sm">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Endpoint</th>
+                                    <th>Description</th>
+                                    <th>Auth Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="bg-green-100 text-green-800 px-2 py-1 rounded font-mono text-xs">POST</span></td>
+                                    <td><code>/auth/v1/otp</code></td>
+                                    <td>Send OTP to phone number</td>
+                                    <td>No</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-green-100 text-green-800 px-2 py-1 rounded font-mono text-xs">POST</span></td>
+                                    <td><code>/auth/v1/verify</code></td>
+                                    <td>Verify OTP + DOB login</td>
+                                    <td>No</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">POST</span></td>
+                                    <td><code>/auth/v1/signup</code></td>
+                                    <td>Register new user</td>
+                                    <td>No</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-red-100 text-red-800 px-2 py-1 rounded font-mono text-xs">POST</span></td>
+                                    <td><code>/auth/v1/logout</code></td>
+                                    <td>Logout current session</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-purple-100 text-purple-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/auth/v1/user</code></td>
+                                    <td>Get current logged-in user</td>
+                                    <td>Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Users -->
+                <div class="card p-6">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-purple-600"></i>
+                        </span>
+                        User Management
+                    </h3>
+                    <div class="table-container">
+                        <table class="text-sm">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Endpoint</th>
+                                    <th>Description</th>
+                                    <th>Query Params</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="bg-green-100 text-green-800 px-2 py-1 rounded font-mono text-xs">POST</span></td>
+                                    <td><code>/rest/v1/users</code></td>
+                                    <td>Create new user profile</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/users</code></td>
+                                    <td>List all users (Admin)</td>
+                                    <td>?blood_group=eq.A+&district_id=eq.{id}</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/users?id=eq.{id}</code></td>
+                                    <td>Get user by ID</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-mono text-xs">PATCH</span></td>
+                                    <td><code>/rest/v1/users?id=eq.{id}</code></td>
+                                    <td>Update user profile</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/users?select=*,districts(*)</code></td>
+                                    <td>Get user with district info</td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Donations -->
+                <div class="card p-6">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-hand-holding-heart text-red-600"></i>
+                        </span>
+                        Donation Operations
+                    </h3>
+                    <div class="table-container">
+                        <table class="text-sm">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Endpoint</th>
+                                    <th>Description</th>
+                                    <th>Example Request Body</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="bg-green-100 text-green-800 px-2 py-1 rounded font-mono text-xs">POST</span></td>
+                                    <td><code>/rest/v1/donations</code></td>
+                                    <td>Add new donation record</td>
+                                    <td class="text-xs">{ "donation_date": "2024-01-15", "hospital_id": "...", "donation_type": "blood", "blood_pressure_sys": 120, "blood_pressure_dia": 80, "weight": 70 }</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/donations?user_id=eq.{id}&order=donation_date.desc</code></td>
+                                    <td>Get user's donation history</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/donations?select=*,hospitals(name)&user_id=eq.{id}</code></td>
+                                    <td>Get donations with hospital names</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/rpc/get_health_stats</code></td>
+                                    <td>Get aggregated health stats (RPC)</td>
+                                    <td>{ "p_user_id": "uuid" }</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Requirements -->
+                <div class="card p-6">
+                    <h3 class="font-bold text-xl mb-4 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clipboard-list text-orange-600"></i>
+                        </span>
+                        Requirements Management
+                    </h3>
+                    <div class="table-container">
+                        <table class="text-sm">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Endpoint</th>
+                                    <th>Description</th>
+                                    <th>Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="bg-green-100 text-green-800 px-2 py-1 rounded font-mono text-xs">POST</span></td>
+                                    <td><code>/rest/v1/requirements</code></td>
+                                    <td>Post new blood requirement</td>
+                                    <td>Admin/User posting urgent need</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/requirements?status=eq.active&blood_group=eq.O+</code></td>
+                                    <td>Get active O+ requirements</td>
+                                    <td>Donor viewing matching needs</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/requirements?select=*,hospitals(*),users(name)</code></td>
+                                    <td>Get requirements with full details</td>
+                                    <td>Admin dashboard view</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded font-mono text-xs">PATCH</span></td>
+                                    <td><code>/rest/v1/requirements?id=eq.{id}</code></td>
+                                    <td>Update requirement status</td>
+                                    <td>Mark as fulfilled/cancelled</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-mono text-xs">GET</span></td>
+                                    <td><code>/rest/v1/rpc/find_matching_donors</code></td>
+                                    <td>Find eligible donors for requirement</td>
+                                    <td>{ "p_blood_group": "O+", "p_district_id": "uuid" }</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Realtime Events -->
+            <div class="mt-8 card p-6 bg-gradient-to-r from-cyan-50 to-blue-50 border border-cyan-200">
+                <h4 class="font-bold text-lg mb-4"><i class="fas fa-bolt mr-2 text-cyan-600"></i>Real-time Subscription Events</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white rounded-lg p-4">
+                        <h5 class="font-semibold text-sm mb-2">📢 New Requirement Posted</h5>
+                        <code class="text-xs">INSERT on requirements table</code>
+                        <p class="text-xs text-gray-600 mt-1">→ Notify all donors with matching blood group</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4">
+                        <h5 class="font-semibold text-sm mb-2">🔄 Requirement Status Changed</h5>
+                        <code class="text-xs">UPDATE on requirements table</code>
+                        <p class="text-xs text-gray-600 mt-1">→ Refresh admin dashboard, hide fulfilled cases</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4">
+                        <h5 class="font-semibold text-sm mb-2">💉 New Donation Recorded</h5>
+                        <code class="text-xs">INSERT on donations table</code>
+                        <p class="text-xs text-gray-600 mt-1">→ Update user's donation count & eligibility</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4">
+                        <h5 class="font-semibold text-sm mb-2">👤 User Profile Updated</h5>
+                        <code class="text-xs">UPDATE on users table</code>
+                        <p class="text-xs text-gray-600 mt-1">→ Reflect changes across all views</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhancement Ideas Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">💡 Enhancement Ideas</h2>
+                <p class="section-subtitle">Innovative features to make your platform stand out</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- High Impact Ideas -->
+                <div class="card p-6 border-t-4 border-green-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded">HIGH IMPACT</span>
+                        <span class="text-xs text-gray-500">Phase 2+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-comment-sms text-green-600 mr-2"></i>SMS/WhatsApp Notifications</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Integrate Twilio or WhatsApp Business API to send instant alerts when matching blood requirements are posted.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">Twilio API</span>
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded">WhatsApp Cloud</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-blue-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">ENGAGEMENT</span>
+                        <span class="text-xs text-gray-500">Phase 3+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-gamepad text-blue-600 mr-2"></i>Gamification System</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Badges, points, leaderboards for donations. "Life Saver" badge after 10 donations, "Regular Hero" for consistent donors.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Achievements</span>
+                        <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded">Leaderboards</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-purple-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2 py-1 rounded">SMART FEATURE</span>
+                        <span class="text-xs text-gray-500">Phase 2+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-location-crosshairs text-purple-600 mr-2"></i>GPS-Based Donor Matching</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Find nearest available donors during emergencies using geolocation. Show distance and estimated arrival time.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded">Geolocation API</span>
+                        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded">Maps Integration</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-orange-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-orange-100 text-orange-800 text-xs font-semibold px-2 py-1 rounded">OPERATIONAL</span>
+                        <span class="text-xs text-gray-500">Phase 3+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-calendar-check text-orange-600 mr-2"></i>Appointment Scheduling</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Allow donors to book donation slots at hospitals. Reduce wait times and manage blood bank capacity efficiently.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">Calendar View</span>
+                        <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded">Reminders</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-red-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-red-100 text-red-800 text-xs font-semibold px-2 py-1 rounded">TRUST BUILDING</span>
+                        <span class="text-xs text-gray-500">Phase 2+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-certificate text-red-600 mr-2"></i>Digital Certificates</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Generate beautiful PDF certificates for each donation. Shareable on social media to encourage others.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded">PDF Generation</span>
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">Social Sharing</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-indigo-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-1 rounded">EMERGENCY</span>
+                        <span class="text-xs text-gray-500">Phase 3+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-triangle-exclamation text-indigo-600 mr-2"></i>Emergency Alert System</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Critical requirements trigger immediate push notifications, SMS blasts, and priority highlighting.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-red-100 text-red-800 px-2 py-1 rounded">Push Notifications</span>
+                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Priority Levels</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-teal-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-teal-100 text-teal-800 text-xs font-semibold px-2 py-1 rounded">SCALE</span>
+                        <span class="text-xs text-gray-500">Phase 4+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-mobile-screen text-teal-600 mr-2"></i>Mobile App (React Native)</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Build native mobile apps for iOS and Android using React Native. Better engagement, offline support, notifications.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">React Native</span>
+                        <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded">Expo</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-pink-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-pink-100 text-pink-800 text-xs font-semibold px-2 py-1 rounded">AI/ML</span>
+                        <span class="text-xs text-gray-500">Phase 4+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-brain text-pink-600 mr-2"></i>AI-Powered Predictions</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Predict blood demand patterns, suggest optimal donation times, identify potential regular donors using ML models.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded">TensorFlow.js</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded">Predictions</span>
+                    </div>
+                </div>
+
+                <div class="card p-6 border-t-4 border-yellow-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2 py-1 rounded">INTEGRATION</span>
+                        <span class="text-xs text-gray-500">Phase 3+</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2"><i class="fas fa-hospital-user text-yellow-600 mr-2"></i>Blood Bank Integration</h4>
+                    <p class="text-gray-600 text-sm mb-3">
+                        Connect with existing blood banks' inventory systems. Real-time stock levels, automated requisition processing.
+                    </p>
+                    <div class="flex items-center gap-2 text-xs">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">API Integration</span>
+                        <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded">Inventory Sync</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Priority Recommendations -->
+            <div class="mt-12 card p-8 bg-gradient-to-r from-red-50 to-orange-50 border-2 border-red-200">
+                <h3 class="font-bold text-2xl mb-6 text-center"><i class="fas fa-star text-yellow-500 mr-2"></i>My Top 3 Recommendations for MVP Success</h3>
+                
+                <div class="grid grid-cols-1 md:gap-6">
+                    <div class="bg-white rounded-xl p-6 shadow-sm mb-4 md:mb-0">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-yellow-400 text-white rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">1</div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">SMS/WhatsApp Notifications</h4>
+                                <p class="text-gray-600 text-sm">
+                                    <strong>Why:</strong> This single feature dramatically increases response rate to emergencies. 
+                                    Donors may not check the app daily, but they ALWAYS check their messages.
+                                </p>
+                                <p class="text-gray-600 text-sm mt-2">
+                                    <strong>Impact:</strong> 3x faster donor response time | <strong>Effort:</strong> Medium (2-3 days integration)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 shadow-sm mb-4 md:mb-0">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-gray-400 text-white rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">2</div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Digital Donation Certificates</h4>
+                                <p class="text-gray-600 text-sm">
+                                    <strong>Why:</strong> Social sharing creates viral growth loops. Each certificate shared = 
+                                    free marketing + inspires friends to donate.
+                                </p>
+                                <p class="text-gray-600 text-sm mt-2">
+                                    <strong>Impact:</strong> Organic user acquisition | <strong>Effort:</strong> Low (1-2 days implementation)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-orange-400 text-white rounded-full flex items-center justify-center font-bold text-lg flex-shrink-0">3</div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Gamification Basics</h4>
+                                <p class="text-gray-600 text-sm">
+                                    <strong>Why:</strong> Even simple badges ("First Donation", "5 Donations Club") increase 
+                                    retention by 40%. Humans love achievements!
+                                </p>
+                                <p class="text-gray-600 text-sm mt-2">
+                                    <strong>Impact:</strong> Higher retention & repeat donations | <strong>Effort:</strong> Low-Medium (2-3 days)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Development Roadmap Section -->
+    <section id="roadmap" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">🗓️ Development Roadmap</h2>
+                <p class="section-subtitle">10-week phased approach from zero to production</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- Phase 1 -->
+                <div class="phase-line pb-12">
+                    <div class="phase-dot"></div>
+                    <div class="card p-6 ml-4">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold">PHASE 1</span>
+                            <span class="text-gray-500 text-sm">Weeks 1-2</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Foundation</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Project Setup & Authentication</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">✅ Deliverables</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Initialize React + Vite project</li>
+                                    <li>• Configure Tailwind CSS & shadcn/ui</li>
+                                    <li>• Set up Supabase project & database</li>
+                                    <li>• Create all tables (migrations)</li>
+                                    <li>• Implement phone OTP login</li>
+                                    <li>• Build registration form with validation</li>
+                                    <li>• Set up routing (React Router)</li>
+                                    <li>• Configure Row Level Security policies</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">🛠️ Technical Tasks</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Install dependencies (supabase-js, react-query, etc.)</li>
+                                    <li>• Create Supabase client configuration</li>
+                                    <li>• Build AuthContext provider</h4>
+                                    <li>• Create Login/Register page components</li>
+                                    <li>• Implement protected route wrapper</li>
+                                    <li>• Write seed data for districts/hospitals</li>
+                                    <li>• Set up environment variables (.env.local)</li>
+                                    <li>• Basic responsive layout shell</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <span class="text-xs text-gray-500"><i class="fas fa-clock mr-1"></i>Estimated effort: 40-50 hours</span>
+                            <span class="ml-4 text-xs text-green-600"><i class="fas fa-check-circle mr-1"></i>Milestone: Users can register & login successfully</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="phase-line pb-12">
+                    <div class="phase-dot" style="background: #3B82F6;"></div>
+                    <div class="card p-6 ml-4">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-bold">PHASE 2</span>
+                            <span class="text-gray-500 text-sm">Weeks 3-4</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">User Features</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">User Dashboard & Profile</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">✅ Deliverables</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Build user dashboard layout</li>
+                                    <li>• Display personal statistics cards</li>
+                                    <li>• Show donation counts by type</li>
+                                    <li>• Profile editing functionality</li>
+                                    <li>• Last donation date display</li>
+                                    <li>• Eligibility calculator (90-day rule)</li>
+                                    <li>• District selector component</li>
+                                    <li>• Responsive mobile navigation</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">🛠️ Technical Tasks</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Create StatsCard reusable component</li>
+                                    <li>• Implement useUserProfile hook</li>
+                                    <li>• Build ProfileForm with validation</li>
+                                    <li>• Fetch & display user data from Supabase</li>
+                                    <li>• Calculate donation eligibility dates</li>
+                                    <li>• Create district dropdown with search</li>
+                                    <li>• Implement optimistic updates</li>
+                                    <li>• Add loading states & error handling</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <span class="text-xs text-gray-500"><i class="fas fa-clock mr-1"></i>Estimated effort: 45-55 hours</span>
+                            <span class="ml-4 text-xs text-green-600"><i class="fas fa-check-circle mr-1"></i>Milestone: Users can view & edit their complete profile</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="phase-line pb-12">
+                    <div class="phase-dot" style="background: #10B981;"></div>
+                    <div class="card p-6 ml-4">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-bold">PHASE 3</span>
+                            <span class="text-gray-500 text-sm">Weeks 5-6</span>
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs">Core Feature</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Donation Management & Health Analytics</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">✅ Deliverables</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Add new donation form (multi-step)</li>
+                                    <li>• Capture health parameters (BP, weight, etc.)</li>
+                                    <li>• Hospital selection autocomplete</li>
+                                    <li>• Donation history list/table</li>
+                                    <li>• Weight trend line chart</li>
+                                    <li>• Blood pressure visualization</li>
+                                    <li>• Donation frequency chart</li>
+                                    <li>• Export donation history (PDF)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">🛠️ Technical Tasks</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Build DonationForm with multi-step wizard</li>
+                                    <li>• Integrate Recharts for visualizations</li>
+                                    <li>• Create HealthGraph component</li>
+                                    <li>• Implement useDonations custom hook</li>
+                                    <li>• Write RPC functions for aggregation</li>
+                                    <li>• Add form validation (health ranges)</li>
+                                    <li>• Implement real-time donation sync</li>
+                                    <li>• Create DonationHistoryTable component</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <span class="text-xs text-gray-500"><i class="fas fa-clock mr-1"></i>Estimated effort: 50-60 hours</span>
+                            <span class="ml-4 text-xs text-green-600"><i class="fas fa-check-circle mr-1"></i>Milestone: Complete donation lifecycle with health insights</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="phase-line pb-12">
+                    <div class="phase-dot" style="background: #F59E0B;"></div>
+                    <div class="card p-6 ml-4">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-bold">PHASE 4</span>
+                            <span class="text-gray-500 text-sm">Weeks 7-8</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Critical Path</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Requirements System & Matching</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">✅ Deliverables</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Post new requirement form</li>
+                                    <li>• Patient details input</li>
+                                    <li>• Hospital selection & validation</li>
+                                    <li>• Active requirements listing</li>
+                                    <li>• Filter by blood group & type</li>
+                                    <li>• Requirement detail view</li>
+                                    <li>• Contact bystander (click-to-call)</li>
+                                    <li>• Mark requirement as fulfilled</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">🛠️ Technical Tasks</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Build RequirementForm component</li>
+                                    <li>• Create RequirementCard component</li>
+                                    <li>• Implement useRequirements hook</li>
+                                    <li>• Add filtering & sorting logic</li>
+                                    <li>• Set up realtime subscriptions</li>
+                                    <li>• Build find_matching_donors RPC</li>
+                                    <li>• Create urgency badge system</li>
+                                    <li>• Implement status workflow</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <span class="text-xs text-gray-500"><i class="fas fa-clock mr-1"></i>Estimated effort: 50-60 hours</span>
+                            <span class="ml-4 text-xs text-green-600"><i class="fas fa-check-circle mr-1"></i>Milestone: Full requirement posting & discovery flow working</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="phase-line pb-12">
+                    <div class="phase-dot" style="background: #8B5CF6;"></div>
+                    <div class="card p-6 ml-4">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-bold">PHASE 5</span>
+                            <span class="text-gray-500 text-sm">Weeks 9-10</span>
+                            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-xs">Admin Power</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Admin Panel & Testing</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">✅ Deliverables</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Admin dashboard overview</li>
+                                    <li>• User management table</li>
+                                    <li>• Advanced filters (blood group, district)</li>
+                                    <li>• Bulk donor matching for cases</li>
+                                    <li>• Case management interface</li>
+                                    <li>• Statistics & analytics overview</li>
+                                    <li>• Export data (CSV/Excel)</li>
+                                    <li>• Activity audit log</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">🛠️ Technical Tasks</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Build AdminLayout with sidebar</li>
+                                    <li>• Create DataTable with pagination</li>
+                                    <li>• Implement FilterPanel component</li>
+                                    <li>• Write complex Supabase queries</li>
+                                    <li>• Build DonorMatchModal</li>
+                                    <li>• Add admin-only route protection</li>
+                                    <li>• Comprehensive testing (unit + e2e)</li>
+                                    <li>• Performance optimization</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <span class="text-xs text-gray-500"><i class="fas fa-clock mr-1"></i>Estimated effort: 55-65 hours</span>
+                            <span class="ml-4 text-xs text-green-600"><i class="fas fa-check-circle mr-1"></i>Milestone: Admin can fully manage platform & match donors</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 6 -->
+                <div class="phase-line">
+                    <div class="phase-dot" style="background: #EC4899;"></div>
+                    <div class="card p-6 ml-4 border-2 border-pink-200 bg-gradient-to-r from-pink-50 to-rose-50">
+                        <div class="flex flex-wrap items-center gap-3 mb-4">
+                            <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm font-bold">PHASE 6</span>
+                            <span class="text-gray-500 text-sm">Week 11-12</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">🚀 Launch Ready</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Deployment, Polish & Launch 🎉</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">✅ Final Deliverables</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Deploy to Vercel (frontend)</li>
+                                    <li>• Configure Supabase production settings</li>
+                                    <li>• Custom domain setup</li>
+                                    <li>• SSL certificates & security headers</li>
+                                    <li>• SEO optimization</li>
+                                    <li>• Performance auditing (Lighthouse)</li>
+                                    <li>• Mobile responsiveness testing</li>
+                                    <li>• Documentation & README</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-700 mb-2">🚀 Launch Checklist</h4>
+                                <ul class="text-sm space-y-1 text-gray-600">
+                                    <li>• Beta testing with 10-20 real users</li>
+                                    <li>• Bug fixes & polish iterations</li>
+                                    <li>• Load testing & optimization</li>
+                                    <li>• Backup strategy implementation</li>
+                                    <li>• Monitoring & error tracking (Sentry)</li>
+                                    <li>• Analytics setup (Google Analytics)</li>
+                                    <li>• Onboarding guide creation</li>
+                                    <li>• GO LIVE! 🎊</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-pink-200">
+                            <span class="text-xs text-gray-500"><i class="fas fa-clock mr-1"></i>Estimated effort: 35-45 hours</span>
+                            <span class="ml-4 text-xs text-green-600 font-semibold"><i class="fas fa-rocket mr-1"></i>Milestone: PRODUCTION LAUNCH - Platform live and saving lives!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Timeline Summary -->
+            <div class="mt-12 card p-8 bg-gradient-to-r from-slate-900 to-slate-800 text-white">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold">📊 Project Summary</h3>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-4xl font-bold text-red-400">12</div>
+                        <div class="text-sm text-slate-400">Weeks Total</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-blue-400">275-335</div>
+                        <div class="text-sm text-slate-400">Estimated Hours</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-green-400">6</div>
+                        <div class="text-sm text-slate-400">Major Phases</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-yellow-400">$0</div>
+                        <div class="text-sm text-slate-400">Initial Cost (Free Tiers)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Steps & Footer Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="section-title">🚀 Next Steps to Get Started</h2>
+                <p class="section-subtitle">Actionable steps to begin building today</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="card p-8 text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-bold text-red-600">1</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Set Up Supabase Account</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Create a free Supabase account at supabase.com. Create a new project and note down your project URL and anon key.
+                    </p>
+                    <a href="https://supabase.com" target="_blank" class="inline-flex items-center gap-2 text-red-600 font-semibold hover:text-red-700">
+                        Go to Supabase <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </div>
+
+                <div class="card p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-bold text-blue-600">2</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Initialize React Project</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Use Vite to scaffold a new React project. Install Tailwind CSS, Supabase client, React Query, and other dependencies.
+                    </p>
+                    <code class="block bg-gray-100 p-3 rounded text-sm text-left mt-2">
+                        npm create vite@latest bloodbridge -- --template react<br/>
+                        cd bloodbridge && npm install
+                    </code>
+                </div>
+
+                <div class="card p-8 text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-bold text-green-600">3</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3">Create Database Schema</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Run the SQL migration provided in this plan to create all tables, indexes, and RLS policies in your Supabase database.
+                    </p>
+                    <span class="inline-flex items-center gap-2 text-green-600 font-semibold">
+                        See Database Section Above <i class="fas fa-arrow-up"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Resources -->
+            <div class="card p-8 bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200">
+                <h3 class="font-bold text-2xl mb-6 text-center"><i class="fas fa-book-open mr-2 text-indigo-600"></i>Essential Resources</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="https://supabase.com/docs" target="_blank" class="bg-white rounded-lg p-4 hover:shadow-md transition-shadow block">
+                        <div class="font-semibold text-indigo-600 mb-1"><i class="fas fa-database mr-2"></i>Supabase Docs</div>
+                        <p class="text-xs text-gray-600">Complete documentation for BaaS features</p>
+                    </a>
+                    <a href="https://react.dev" target="_blank" class="bg-white rounded-lg p-4 hover:shadow-md transition-shadow block">
+                        <div class="font-semibold text-blue-600 mb-1"><i class="fab fa-react mr-2"></i>React Docs</div>
+                        <p class="text-xs text-gray-600">Official React documentation & tutorials</p>
+                    </a>
+                    <a href="https://tailwindcss.com/docs" target="_blank" class="bg-white rounded-lg p-4 hover:shadow-md transition-shadow block">
+                        <div class="font-semibold text-cyan-600 mb-1"><i class="fab fa-css3-alt mr-2"></i>Tailwind CSS</div>
+                        <p class="text-xs text-gray-600">Utility-first CSS framework docs</p>
+                    </a>
+                    <a href="https://recharts.org/" target="_blank" class="bg-white rounded-lg p-4 hover:shadow-md transition-shadow block">
+                        <div class="font-semibold text-green-600 mb-1"><i class="fas fa-chart-line mr-2"></i>Recharts</div>
+                        <p class="text-xs text-gray-600">Chart library for health visualizations</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Privacy Note -->
+            <div class="mt-8 card p-6 bg-yellow-50 border-l-4 border-yellow-500">
+                <div class="flex items-start gap-4">
+                    <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-shield-halved text-yellow-600"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg text-yellow-800 mb-2">⚠️ Important: Health Data Privacy & Compliance</h4>
+                        <p class="text-yellow-900 text-sm">
+                            Since you're collecting health information (blood pressure, weight, donation history), ensure you comply with relevant regulations:
+                        </p>
+                        <ul class="mt-2 text-sm text-yellow-800 space-y-1">
+                            <li>• <strong>Consent:</strong> Clearly inform users how their data will be used</li>
+                            <li>• <strong>Security:</strong> Supabase RLS ensures users access only their data</li>
+                            <li>• <strong>Transparency:</strong> Include privacy policy in your app</li>
+                            <li>• <strong>Data Minimization:</strong> Only collect necessary health fields</li>
+                            <li>• <strong>Local Regulations:</strong> Check if HIPAA/GDPR/other laws apply in your region</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-white">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <i class="fas fa-droplet text-3xl"></i>
+                    <span class="font-bold text-2xl">BloodBridge</span>
+                </div>
+                <p class="text-red-200 mb-6 max-w-2xl mx-auto">
+                    Connecting lifesavers with those in need. Every donation counts. Every drop matters.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-6 mb-8 text-sm text-red-100">
+                    <span><i class="fas fa-code mr-2"></i>Built with React + Supabase</span>
+                    <span><i class="fas fa-heart mr-2"></i>Open Source Community</span>
+                    <span><i class="fas fa-globe mr-2"></i>Accessible to Everyone</span>
+                </div>
+
+                <div class="pt-6 border-t border-red-400/30 text-sm text-red-200">
+                    <p>© 2024 BloodBridge Platform - Complete Development Plan</p>
+                    <p class="mt-2">Made with ❤️ to save lives</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Smooth Scroll Script -->
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
