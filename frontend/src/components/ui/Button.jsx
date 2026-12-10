@@ -1,4 +1,3 @@
-import React from 'react';
 
 const variants = {
   primary: 'bg-red-600 text-white hover:bg-red-700 shadow-sm',

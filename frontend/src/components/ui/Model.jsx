@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
 const Modal = ({ isOpen, onClose, title, children, footer }) => {
   // Lock body scroll when modal is open

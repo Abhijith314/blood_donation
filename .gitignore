@@ -9,6 +9,7 @@
 .pytest_cache/
 node_modules/
 dist/
-logs/
+logs/*
+!logs/*.md
 staticfiles/
 docs

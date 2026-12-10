@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const Header = ({ isAuthenticated = false }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

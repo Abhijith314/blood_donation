@@ -1,4 +1,3 @@
-import React from 'react';
 
 // Helper component for navigation items to keep code DRY
 const NavItem = ({ href, icon, label, active }) => (

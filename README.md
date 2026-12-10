@@ -1,8 +1,8 @@
 # BDK blood donor platform
 
 React + Vite frontend, Django REST backend, PostgreSQL database.
-The first backend feature (donor accounts and reference data) is implemented.
-Frontend pages still use prototype data. See [progress and feature order](docs/09_implementation_progress.md).
+Donor registration, login, profile updates and hospital lookup are connected to the API.
+See [current progress](logs/progress.md) and [application run guide](logs/app_run.md).
 
 ## Development environment
 
@@ -64,8 +64,8 @@ npm ci
 npm run dev
 ```
 
-The frontend runs on `http://localhost:5173`. `VITE_API_URL` is prepared for the
-next integration milestone; the existing screens do not yet call the API.
+The frontend runs on `http://localhost:5173`. `VITE_API_URL` connects the account
+and hospital screens to Django. Donation/case APIs remain future work.
 
 ## Required environment variables
 

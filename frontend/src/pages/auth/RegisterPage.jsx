@@ -1,184 +1,56 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { api } from '../../api/client';
 import { useAuth } from '../../hooks/useAuth';
+import { useDistricts } from '../../hooks/useDistricts';
+import { AccountLayout, ErrorNotice, Field, Submit } from '../../components/AccountUI';
 
-const RegistrationPage = () => {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-    bloodType: '',
-    phone: '',
-    city: '',
-    agreeToTerms: false,
-  });
-
-  const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : value,
-    }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (formData.password !== formData.confirmPassword) {
-      alert("Passwords don't match!");
-      return;
-    }
-    // Handle registration logic here
-    useAuth().register(formData)
-    console.log('Registration submitted:', formData);
-  };
-
-  return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-gray-50">
-      {/* Left Side - Registration Form */}
-      <div className="md:w-1/2 flex items-center justify-center p-6 md:p-12 order-2 md:order-1">
-        <div className="w-full max-w-md">
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold text-gray-800">Create an Account</h2>
-            <p className="text-gray-500 mt-2">Join our life-saving community</p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Full Name */}
-            <div>
-              <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-              <input
-                id="fullName" name="fullName" type="text" required
-                value={formData.fullName} onChange={handleChange}
-                className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
-                placeholder="John Doe"
-              />
-            </div>
-
-            {/* Email & Phone */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                <input
-                  id="email" name="email" type="email" required
-                  value={formData.email} onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
-                  placeholder="you@example.com"
-                />
-              </div>
-              <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
-                <input
-                  id="phone" name="phone" type="tel" required
-                  value={formData.phone} onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
-                  placeholder="+1 234 567 890"
-                />
-              </div>
-            </div>
-
-            {/* Blood Type & City */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="bloodType" className="block text-sm font-medium text-gray-700 mb-1">Blood Type</label>
-                <select
-                  id="bloodType" name="bloodType" required
-                  value={formData.bloodType} onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all bg-white"
-                >
-                  <option value="" disabled>Select Type</option>
-                  <option value="A+">A+</option>
-                  <option value="A-">A-</option>
-                  <option value="B+">B+</option>
-                  <option value="B-">B-</option>
-                  <option value="AB+">AB+</option>
-                  <option value="AB-">AB-</option>
-                  <option value="O+">O+</option>
-                  <option value="O-">O-</option>
-                  <option value="Unknown">I don't know</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-1">City</label>
-                <input
-                  id="city" name="city" type="text" required
-                  value={formData.city} onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
-                  placeholder="New York"
-                />
-              </div>
-            </div>
-
-            {/* Password & Confirm Password */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                <input
-                  id="password" name="password" type="password" required
-                  value={formData.password} onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
-                  placeholder="••••••••"
-                />
-              </div>
-              <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
-                <input
-                  id="confirmPassword" name="confirmPassword" type="password" required
-                  value={formData.confirmPassword} onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-500 focus:border-transparent outline-none transition-all"
-                  placeholder="••••••••"
-                />
-              </div>
-            </div>
-
-            {/* Terms and Conditions */}
-            <div className="flex items-start mt-4">
-              <input
-                id="agreeToTerms" name="agreeToTerms" type="checkbox" required
-                checked={formData.agreeToTerms} onChange={handleChange}
-                className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded mt-1 cursor-pointer"
-              />
-              <label htmlFor="agreeToTerms" className="ml-2 block text-sm text-gray-700 cursor-pointer">
-                I agree to the <a href="#" className="text-red-600 hover:underline">Terms of Service</a> and <a href="#" className="text-red-600 hover:underline">Privacy Policy</a>
-              </label>
-            </div>
-
-            {/* Submit Button */}
-            <div className="pt-4">
-              <button
-                type="submit"
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-3 rounded-lg transition duration-300 shadow-md hover:shadow-lg"
-              >
-                Create Account
-              </button>
-            </div>
-          </form>
-
-          <p className="text-center mt-6 text-gray-600 text-sm">
-            Already have an account?{' '}
-            <a href="/login" className="font-semibold text-red-600 hover:text-red-500">
-              Sign in
-            </a>
-          </p>
-        </div>
-      </div>
-
-      {/* Right Side - Branding / Image */}
-      <div className="md:w-1/2 bg-red-600 text-white flex flex-col justify-center items-center p-8 md:p-12 order-1 md:order-2 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <path d="M50 0 C20 30, 20 70, 50 100 C80 70, 80 30, 50 0 Z" fill="white" />
-          </svg>
-        </div>
-        <div className="relative z-10 text-center max-w-md">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Become a Hero</h1>
-          <p className="text-xl md:text-2xl font-light mb-8">Every drop counts.</p>
-          <p className="text-red-100 text-sm md:text-base">
-            Register today to find donation centers near you, track your donation history, and get notified when your blood type is urgently needed.
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default RegistrationPage;
+export default function RegistrationPage() {
+  const { user } = useAuth();
+  const { districts, error: districtError, loading, retry } = useDistricts();
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
+  if (user) return <Navigate to="/dashboard" replace />;
+  async function submit(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const values = Object.fromEntries(form);
+    values.phone = values.phone.trim();
+    values.district = Number(values.district);
+    for (const key of ['prior_blood_count', 'prior_sdp_count', 'prior_wbc_count']) values[key] = Number(values[key]);
+    values.last_donated_on ||= null;
+    values.whatsapp_opt_in = form.has('whatsapp_opt_in');
+    values.is_willing = form.has('is_willing');
+    setBusy(true); setError('');
+    try {
+      await api.request('/auth/register', { method: 'POST', body: JSON.stringify(values) });
+      navigate('/login', { replace: true, state: { registered: true } });
+    } catch (failure) { setError(failure.message); }
+    finally { setBusy(false); }
+  }
+  return <AccountLayout title="Become a donor">
+    <p className="text-gray-600 mb-6">Register using your phone number and date of birth. Registration is open to ages 18–65.</p>
+    <ErrorNotice message={error || districtError} />
+    {districtError && <button onClick={retry} className="underline mb-4">Retry loading districts</button>}
+    <form onSubmit={submit}>
+      <Field label="Full name" name="name" autoComplete="name" maxLength={100} required />
+      <Field label="Phone number (with country code)" name="phone" type="tel" autoComplete="tel" placeholder="+919876543210" pattern="\+[1-9][0-9]{7,14}" required />
+      <Field label="Date of birth" name="date_of_birth" type="date" autoComplete="bday" required />
+      <Field label="Blood group" name="blood_group"><select id="blood_group" name="blood_group" required defaultValue="" className="block w-full border rounded-lg p-3 mt-1"><option value="" disabled>Select blood group</option>{['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map(group => <option key={group}>{group}</option>)}</select></Field>
+      <Field label="District" name="district"><select id="district" name="district" required disabled={loading || !!districtError} defaultValue="" className="block w-full border rounded-lg p-3 mt-1"><option value="" disabled>{loading ? 'Loading districts…' : 'Select district'}</option>{districts.map(district => <option key={district.id} value={district.id}>{district.name}</option>)}</select></Field>
+      <Field label="Address (optional)" name="address" autoComplete="street-address" />
+      <fieldset className="border rounded-lg p-4 mb-4"><legend>Previous donations</legend>
+        <p className="text-sm text-gray-600 mb-3">Enter donations made before joining.</p>
+        <Field label="Whole blood count" name="prior_blood_count" type="number" min="0" max="2147483647" defaultValue="0" required />
+        <Field label="SDP count" name="prior_sdp_count" type="number" min="0" max="2147483647" defaultValue="0" required />
+        <Field label="WBC count" name="prior_wbc_count" type="number" min="0" max="2147483647" defaultValue="0" required />
+        <Field label="Last donation date (optional)" name="last_donated_on" type="date" />
+      </fieldset>
+      <label className="block mb-4"><input type="checkbox" name="is_willing" defaultChecked className="mr-2" />I am willing to be contacted about donating.</label>
+      <label className="block mb-6"><input type="checkbox" name="whatsapp_opt_in" className="mr-2" />I opt in to WhatsApp donation alerts and reminders.</label>
+      <Submit busy={busy} disabled={loading || !!districtError || !districts.length}>Create account</Submit>
+    </form>
+    <p className="mt-6">Already registered? <Link className="underline text-red-700" to="/login">Sign in</Link></p>
+  </AccountLayout>;
+}

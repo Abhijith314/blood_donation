@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const CaseManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
