@@ -13,3 +13,4 @@ logs/*
 !logs/*.md
 staticfiles/
 docs
+logs

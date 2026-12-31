@@ -28,7 +28,7 @@ DATABASES = {'default': dj_database_url.parse(DATABASE_URL, conn_max_age=60)}
 INSTALLED_APPS = [
     'django.contrib.admin', 'django.contrib.auth', 'django.contrib.contenttypes',
     'django.contrib.sessions', 'django.contrib.messages', 'django.contrib.staticfiles',
-    'rest_framework', 'corsheaders', 'core', 'accounts',
+    'rest_framework', 'corsheaders', 'core', 'accounts', 'donations', 'requirements',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

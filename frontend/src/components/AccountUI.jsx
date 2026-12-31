@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
-export function AccountLayout({ title, children }) {
-  return <main className="min-h-screen bg-red-50 px-4 py-10 text-gray-900"><div className="max-w-2xl mx-auto">
+export function AccountLayout({ title, children, wide = false }) {
+  return <main className="min-h-screen bg-red-50 px-4 py-10 text-gray-900"><div className={`${wide ? 'max-w-5xl' : 'max-w-2xl'} mx-auto`}>
     <Link to="/" className="text-2xl font-bold text-red-700">LifeFlow</Link>
     <section className="bg-white shadow-sm border border-red-100 rounded-2xl p-6 sm:p-10 mt-6"><h1 className="text-3xl font-bold mb-6">{title}</h1>{children}</section>
   </div></main>;

@@ -1,7 +1,7 @@
 # BDK blood donor platform
 
 React + Vite frontend, Django REST backend, PostgreSQL database.
-Donor registration, login, profile updates and hospital lookup are connected to the API.
+Donor registration, login, profile updates, hospital lookup, donation history and dashboard charts are connected to the API. Registration/login use a separate country code defaulting to +91.
 See [current progress](logs/progress.md) and [application run guide](logs/app_run.md).
 
 ## Development environment
@@ -65,7 +65,7 @@ npm run dev
 ```
 
 The frontend runs on `http://localhost:5173`. `VITE_API_URL` connects the account
-and hospital screens to Django. Donation/case APIs remain future work.
+and hospital screens to Django. Donation history and health charts use authenticated APIs. Case APIs remain future work.
 
 ## Required environment variables
 

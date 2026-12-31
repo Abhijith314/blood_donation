@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import DonationCharts from '../../components/DonationCharts';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { useDistricts } from '../../hooks/useDistricts';
@@ -20,15 +21,14 @@ export default function UserDashboard() {
     } catch (failure) { setError(failure.message); }
     finally { setBusy(false); }
   }
-  return <AccountLayout title={`Welcome, ${user.name}`}>
+  return <AccountLayout wide title={`Welcome, ${user.name}`}>
+    <nav aria-label="Blood requests" className="flex flex-wrap gap-4 mb-5"><Link to="/requirements/new" className="rounded-lg bg-red-700 text-white px-4 py-3 font-semibold">Raise blood request</Link><Link to="/my-requests" className="rounded-lg border border-red-200 px-4 py-3 text-red-700">My requests</Link><Link to="/admin" className="underline self-center">Admin sign in</Link></nav>
     <nav className="flex gap-5 flex-wrap mb-6"><Link className="underline text-red-700" to="/centers">Find hospitals</Link><button onClick={logout} className="underline">Sign out</button></nav>
     <dl className="grid grid-cols-2 gap-4 rounded-lg bg-red-50 p-4 mb-6">
       <div><dt>Blood group</dt><dd className="text-xl font-bold">{user.blood_group}</dd></div>
       <div><dt>Phone</dt><dd className="break-all">{user.phone}</dd></div>
-      <div><dt>Last donation reported</dt><dd>{user.last_donated_on || 'Not provided'}</dd></div>
-      <div><dt>Prior donations (blood / SDP / WBC)</dt><dd>{user.prior_blood_count} / {user.prior_sdp_count} / {user.prior_wbc_count}</dd></div>
     </dl>
-    <p className="text-gray-600 mb-6">Donation recording, health charts and case responses are coming in the next features. The counts above are your reported donations before joining.</p>
+    <DonationCharts />
     <h2 className="text-xl font-bold mb-4">Your profile</h2>
     <ErrorNotice message={error || districtError} />
     {districtError && <button onClick={retry} className="underline mb-4">Retry loading districts</button>}

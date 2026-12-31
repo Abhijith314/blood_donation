@@ -1,49 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { api } from '../api/client';
 
-export const useDonations = (userId) => {
-  const [donations, setDonations] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-
-  // Fetch donations on mount or when userId changes
+export function useDonations(path) {
+  const [state, setState] = useState({ data: null, loading: true, error: '' });
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    const fetchDonations = async () => {
-      setLoading(true);
-      try {
-        // Simulate API call: GET /api/users/:userId/donations
-        setTimeout(() => {
-          const mockData = [
-            { id: 1, date: '2023-12-05', hospital: 'City Hosp', type: 'Whole Blood', weight: 75, bp: '120/80' }
-          ];
-          setDonations(mockData);
-          setLoading(false);
-        }, 800);
-      } catch (err) {
-        setError(err.message);
-        setLoading(false);
-      }
-    };
-
-    fetchDonations();
-  }, [userId]);
-
-  const addDonation = async (donationData) => {
-    setLoading(true);
-    try {
-      // Simulate API call: POST /api/donations
-      return new Promise((resolve) => {
-        setTimeout(() => {
-          const newDonation = { ...donationData, id: Date.now() };
-          setDonations((prev) => [...prev, newDonation]);
-          setLoading(false);
-          resolve(newDonation);
-        }, 800);
-      });
-    } catch (err) {
-      setError(err.message);
-      setLoading(false);
-    }
-  };
-
-  return { donations, loading, error, addDonation };
-};
+    const controller = new AbortController();
+    api.request(path, { auth: true, signal: controller.signal }).then(data => {
+      if (!controller.signal.aborted) setState({ path, data, loading: false, error: '' });
+    }).catch(error => {
+      if (!controller.signal.aborted) setState({ path, data: null, loading: false, error: error.message });
+    });
+    return () => controller.abort();
+  }, [path, attempt]);
+  const current = state.path === path ? state : { data: null, loading: true, error: '' };
+  return { ...current, retry: () => { setState({ data: null, loading: true, error: '' }); setAttempt(value => value + 1); } };
+}

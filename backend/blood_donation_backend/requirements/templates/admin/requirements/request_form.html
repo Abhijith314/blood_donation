@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; <a href="{% url 'admin:requirements_requirement_changelist' %}?status__exact=PENDING">Pending requests</a> &rsaquo; {{ title }}</div>
+{% endblock %}
+{% block content %}
+{% if requirement %}
+<div class="module">
+  <h2>{{ requirement }} — {{ requirement.hospital }}</h2>
+  <p>Patient: {{ requirement.patient_name }} / {{ requirement.patient_id }}{% if requirement.patient_age != None %} (age {{ requirement.patient_age }}){% endif %}</p>
+  <p>{{ requirement.case_details|linebreaksbr }}</p>
+  <p>Bystander: {{ requirement.bystander_name }} — {{ requirement.contact_number }}</p>
+  <p>Needed by: {{ requirement.needed_by|default:"Not specified" }}</p>
+  <ul>{% for need in requirement.needs.all %}<li>{{ need.get_donation_type_display }}: {{ need.units_needed }} units</li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% if review_complete %}
+<p>This request has already been reviewed. Its recorded review cannot be overwritten.</p>
+{% else %}
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <div class="submit-row"><input type="submit" class="default" value="{{ submit_label }}"></div>
+</form>
+{% endif %}
+{% endblock %}

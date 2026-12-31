@@ -1,10 +1,14 @@
 export const API_URL = (import.meta.env?.VITE_API_URL || 'http://localhost:8000/api/v1').replace(/\/$/, '');
 
+function describeError(value, prefix = '') {
+  if (Array.isArray(value)) return value.map((item, index) => describeError(item, typeof item === 'object' ? `${prefix} ${index + 1}` : prefix)).filter(Boolean).join(' ');
+  if (value && typeof value === 'object') return Object.entries(value).map(([key, item]) => describeError(item, ['detail', 'non_field_errors'].includes(key) ? prefix : `${prefix}${prefix ? '.' : ''}${key}`)).filter(Boolean).join(' ');
+  return value ? `${prefix ? `${prefix}: ` : ''}${value}` : '';
+}
+
 export class ApiError extends Error {
   constructor(status, data) {
-    const message = typeof data === 'object' && data !== null
-      ? Object.entries(data).map(([key, value]) => `${['detail', 'non_field_errors'].includes(key) ? '' : `${key}: `}${Array.isArray(value) ? value.join(' ') : value}`).join(' ')
-      : 'The server could not complete this request.';
+    const message = describeError(data) || 'The server could not complete this request.';
     super(message);
     this.status = status;
   }

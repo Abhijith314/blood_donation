@@ -8,6 +8,10 @@ import RegistrationPage from './pages/auth/RegisterPage';
 import WelcomePage from './pages/WelcomePage';
 import UserDashboard from './pages/dashboard/UserDashboard';
 import HospitalsPage from './pages/HospitalsPage';
+import DonationHistory from './pages/donations/DonationHistory';
+import AddDonation from './pages/donations/AddDonations';
+import RequestBlood from './pages/requirements/RequestBlood';
+import MyRequests from './pages/requirements/MyRequests';
 
 function SessionGate() {
   const { loading, error, retry, logout } = useAuth();
@@ -20,11 +24,8 @@ function ProtectedRoute() {
   const location = useLocation();
   return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: location.pathname }} />;
 }
-function PendingFeature() {
-  return <AccountLayout title="This feature is coming next"><p className="mb-4">Donation and case management are not available yet.</p><Link to="/dashboard" className="underline">Back to dashboard</Link></AccountLayout>;
-}
 function AdminEntry() {
-  return <AccountLayout title="Administrator sign in"><p className="mb-4">Administrators use the password-protected Django admin.</p><a className="underline text-red-700" href={`${API_URL.replace(/\/api\/v1$/, '')}/admin/`}>Open administration</a></AccountLayout>;
+  return <AccountLayout title="BDK coordinator sign in"><p className="mb-4">Use your administrator phone number and password to review blood requests and manage hospital records.</p><a className="inline-block rounded-lg bg-red-700 px-5 py-3 text-white" href={`${API_URL.replace(/\/api\/v1$/, '')}/admin/`}>Admin sign in</a><p className="mt-6">Donating blood? <Link className="underline text-red-700" to="/login">Donor login</Link></p></AccountLayout>;
 }
 export default function App() {
   return <BrowserRouter><AuthProvider><Routes>
@@ -35,10 +36,13 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegistrationPage />} />
       <Route element={<ProtectedRoute />}>
+        <Route path="/requirements/new" element={<RequestBlood />} />
+        <Route path="/my-requests" element={<MyRequests key="list" />} />
+        <Route path="/my-requests/:id" element={<MyRequests key="detail" />} />
         <Route path="/dashboard" element={<UserDashboard />} />
         <Route path="/profile" element={<UserDashboard />} />
-        <Route path="/donation-history" element={<PendingFeature />} />
-        <Route path="/add-donation" element={<PendingFeature />} />
+        <Route path="/donation-history" element={<DonationHistory />} />
+        <Route path="/add-donation" element={<AddDonation />} />
       </Route>
     </Route>
     <Route path="*" element={<AccountLayout title="Page not found"><Link className="underline" to="/">Back to home</Link></AccountLayout>} />

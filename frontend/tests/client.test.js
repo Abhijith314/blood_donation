@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApiClient } from '../src/api/client.js';
+import { ApiError } from '../src/api/client.js';
+
+test('nested donation need errors include the row and field', () => {
+  const error = new ApiError(400, { needs: [{}, { units_needed: ['Must be at least 1.'] }] });
+  assert.equal(error.message, 'needs 2.units_needed: Must be at least 1.');
+});
 
 function setup(transport, onExpired) {
   const values = new Map();

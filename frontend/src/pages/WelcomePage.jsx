@@ -4,7 +4,7 @@ const Welcome = () => {
     <div className="min-h-screen bg-white font-sans">
       
       {/* Navbar */}
-      <nav className="absolute top-0 w-full z-20 px-6 md:px-12 py-6 flex justify-between items-center">
+      <nav className="absolute top-0 w-full z-20 px-4 md:px-12 py-6 flex flex-wrap gap-3 justify-between items-center">
         <div className="text-2xl font-bold text-white drop-shadow-md flex items-center gap-2">
           {/* Small Droplet Logo */}
           <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.5 8 5 12 5 15a7 7 0 0 0 14 0c0-3-2.5-7-7-13z"/></svg>
@@ -12,11 +12,12 @@ const Welcome = () => {
         </div>
         <div className="flex items-center space-x-2 md:space-x-4">
           <a href="/login" className="px-4 py-2 text-white font-medium hover:text-red-100 transition drop-shadow-md">
-            Login
+            Donor login
           </a>
           <a href="/register" className="px-4 py-2 bg-white text-red-600 font-semibold rounded-lg shadow-md hover:bg-gray-100 transition">
             Sign Up
           </a>
+          <a href="/admin" className="px-3 py-2 text-white underline font-medium">Admin sign in</a>
         </div>
       </nav>
 

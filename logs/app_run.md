@@ -1,6 +1,64 @@
 # Running the application
 
-Updated: 2026-12-09. Run these commands in PowerShell.
+Updated: 2026-12-19. Run these commands in PowerShell.
+
+## Raise blood requests and coordinator review
+
+The landing page now has separate **Donor login** and **Admin sign in** links.
+After donor login, choose **Raise blood request** on the dashboard, or open
+`http://localhost:5173/requirements/new`. Supply the patient/IP details, verified
+hospital, bystander contact and one or more BLOOD/SDP/WBC needs. All requests,
+including administrator submissions, start PENDING. **My requests** at
+`http://localhost:5173/my-requests` shows saved submissions and review status.
+Use **Refresh status** after a coordinator reviews a request.
+
+Administrators open `http://localhost:5173/admin`, then **Admin sign in** to
+reach the Django password login. Use an existing staff account or the
+`createsuperuser` command in section 6; donor registration never creates staff.
+In Django admin, open **Requirements**, filter status to **Pending review**, and
+choose **Verify and review**. Confirm contact with the bystander and hospital
+before approving. To reject, supply a clear reason. Reviewer, time, verification
+checks and notes are recorded. A completed review cannot be overwritten through
+the form. **Add requirement** lets a coordinator submit a new PENDING request
+using the same validation rules as the donor form.
+
+For a limited coordinator account, use Django staff status and explicitly assign
+`requirements.view_requirement`, `requirements.add_requirement` and
+`requirements.change_requirement`; add view permissions on RequirementNeed and
+RequirementReview to see those inline records. A superuser already has these
+permissions. Permission provisioning is an administrator operation, not a public
+sign-up action.
+
+A verified hospital must exist before a request can be submitted. Use the
+existing hospital admin to add/verify genuine hospital records; no fictional
+directory or administrator credentials are seeded. Approval does not yet send
+messages or enable donor acceptance; those are later tracked features.
+
+For another database/environment, apply the additive schema migration before
+starting the updated server:
+
+```powershell
+Set-Location D:\Projects\blood_donation\backend\blood_donation_backend
+../venv/Scripts/python.exe manage.py migrate
+```
+
+Use a direct (non-pooled) database connection for migrations. Keep the pooled
+URL for normal application traffic. `requirements.0001_initial` creates request,
+need and review tables and does not replace existing donor/donation tables.
+The PostgreSQL smoke command below should be used on a development branch. It
+creates synthetic users/cases inside a transaction and rolls them back:
+
+```powershell
+../venv/Scripts/python.exe manage.py check_request_workflow
+```
+
+## Donation history and phone entry
+
+Registration and login display a separate country code, default +91. Enter a 10-digit Indian mobile number; existing full international numbers remain supported.
+
+After signing in, choose **Record a donation**. Enter its date/type and any optional hospital or health readings. For an old donation already included in registration counts, select **This donation was included in my registration counts** so the lifetime total stays unchanged. History and dashboard graphs read persisted API data; undated registration counts are not plotted.
+
+The connected Neon database has the new donation migration applied. For another environment, apply `manage.py migrate` using that environment's direct database connection before starting the updated backend. Keep the pooled connection for normal application traffic. Do not replace or delete Django's `auth_*` or `django_*` tables.
 
 ## 1. Prerequisites
 
